@@ -9,6 +9,12 @@
     header { text-align: center; border-bottom: 3px solid #1f4e79; margin-bottom: 20px; }
     h2 { color: #1f4e79; border-left: 6px solid #1f4e79; padding-left: 10px; }
     nav a { margin-right: 12px; }
+    .demo { margin: 10px 0; padding: 14px; border-radius: 10px; background: var(--c, #eee); color: #fff; }
+    .grad { background: linear-gradient(135deg, #1f4e79, #2e75b6); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+    .hover { background: #2e75b6; transition: transform .3s; cursor: pointer; width: 200px; text-align: center; }
+    .hover:hover { transform: translateY(-4px) scale(1.05); }
+    .drop::first-letter { font-size: 2.4em; color: #1f4e79; font-weight: bold; }
+    section { margin-bottom: 40px; }
   </style>
 </head>
 <body>
@@ -19,6 +25,7 @@
 
   <nav>
     <a href="#sr1">Самостійна робота №1</a>
+    <a href="#sr2">Самостійна робота №2</a>
   </nav>
 
   <section id="sr1">
@@ -46,6 +53,44 @@
     <p>Під час роботи опановано базові інструменти Figma для створення макетів та основи роботи з системою контролю
        версій Git. Отримані навички дозволяють спроєктувати інтерфейс, реалізувати його у вигляді HTML-сторінки
        та опублікувати результат в інтернеті безкоштовно через GitHub Pages.</p>
+  </section>
+  <section id="sr2">
+    <h1>Самостійна робота №2</h1>
+
+    <h2>1. Тема</h2>
+    <p>CSS Просунутий: CSS-змінні, градієнти, тіні, псевдокласи та псевдоелементи, переходи й трансформації.</p>
+
+    <h2>2. Мета</h2>
+    <p>Опанувати можливості сучасного CSS, які дозволяють оформлювати сторінки без зображень і скриптів.</p>
+
+    <h2>3. CSS-змінні (custom properties)</h2>
+    <p>Оголошуються в <code>:root</code> через <code>--назва</code>, використовуються функцією <code>var()</code>.
+       Дозволяють змінювати кольорову тему в одному місці.</p>
+    <pre><code>:root { --gold: #f6c66b; --radius: 10px; }
+.btn  { background: var(--gold); border-radius: var(--radius); }</code></pre>
+    <div class="demo" style="--c:#1f4e79">Блок з кольором із змінної <code>--c</code></div>
+
+    <h2>4. Градієнти та тіні</h2>
+    <pre><code>background: linear-gradient(135deg, #fff, #f3ebe2);
+background: radial-gradient(circle, #f6c66b, #6b3e26);
+box-shadow: 0 6px 18px rgba(0,0,0,.15);
+text-shadow: 2px 2px 0 #f6c66b;</code></pre>
+    <div class="demo grad">linear-gradient + box-shadow</div>
+
+    <h2>5. Псевдокласи та псевдоелементи</h2>
+    <p>Псевдокласи описують стан елемента: <code>:hover</code>, <code>:focus</code>, <code>:nth-child()</code>, <code>:first-child</code>,
+       <code>:not()</code>, <code>:target</code>. Псевдоелементи створюють «віртуальні» частини: <code>::before</code>,
+       <code>::after</code>, <code>::marker</code>, <code>::first-letter</code>, <code>::placeholder</code>.</p>
+    <p class="drop">Перша літера цього абзацу збільшена псевдоелементом <code>::first-letter</code>.</p>
+
+    <h2>6. Переходи і трансформації</h2>
+    <pre><code>.card { transition: transform .3s ease; }
+.card:hover { transform: translateY(-4px) scale(1.03); }</code></pre>
+    <div class="demo hover">Наведи курсор</div>
+
+    <h2>7. Висновки</h2>
+    <p>Просунуті можливості CSS дозволяють створювати сучасний інтерфейс (теми, анімації, ефекти) засобами лише
+       таблиць стилів. CSS-змінні роблять стилі зручними для підтримки, а псевдокласи та переходи покращують взаємодію з користувачем.</p>
   </section>
 </body>
 </html>
